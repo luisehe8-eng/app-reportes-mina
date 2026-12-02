@@ -1,0 +1,15 @@
+APP_REPORTES_MINA - Versión 0.4 (Parte Diario Completo)
+-------------------------------------------------------
+Prototipo operativo para control de KPIs y Parte Diario de equipos.
+
+NUEVO EN LA VERSIÓN 0.4:
+- Se procesó TODO el archivo "maestros_mina.xlsx" y se empaquetó en la aplicación.
+- Desplegables dependientes de ZONA -> LABOR.
+- Desplegables vinculados de TIPO EQUIPO -> ACTIVIDAD (ej. un Dumper muestra acarreo, un Jumbo muestra perforación).
+- Se agregaron los campos numéricos Horómetro Inicial y Final con cálculo automático de horas operativas.
+- Integración de los maestros de Supervisores y Operadores.
+- Reestructuración de la interfaz para que parezca un formato de "Parte Diario" real en 4 bloques.
+- Exportación CSV actualizada con todas las nuevas métricas (lista para Power BI).
+
+INSTRUCCIONES:
+Simplemente abre "index.html". Asegúrate de recargar la página (Ctrl+F5) si el navegador guardó caché.

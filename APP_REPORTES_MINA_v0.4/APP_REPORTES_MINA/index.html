@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APP REPORTES MINA | Parte Diario</title>
+  <link rel="stylesheet" href="styles.css?v=0.4">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">RM</span><div><strong>REPORTES MINA</strong><small>Prototipo operativo</small></div></div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-item" data-view="nuevo">＋ <span>Nuevo Parte Diario</span></button>
+      <button class="nav-item" data-view="consultas">▤ <span>Consultar Datos</span></button>
+    </nav>
+    <div class="sidebar-foot">Versión 0.4 · Datos locales</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">OPERACIONES MINERAS</div><h1 id="page-title">Dashboard</h1></div>
+      <div class="top-date" id="today-label"></div>
+    </header>
+
+    <section class="view active" id="view-dashboard">
+      <div class="welcome"><div><div class="eyebrow light">PANEL DE CONTROL</div><h2>Parte Diario de Equipos</h2><p>Registra, consulta y exporta horómetros e indicadores operativos para KPIs.</p></div><button class="btn btn-light" data-go="nuevo">＋ Nuevo reporte</button></div>
+      <div class="metrics">
+        <article class="metric"><span>Reportes registrados</span><strong id="metric-total">0</strong><small>En este navegador</small></article>
+        <article class="metric"><span>Zonas Trabajadas</span><strong id="metric-areas">0</strong><small>Según reportes</small></article>
+        <article class="metric"><span>Horas Operativas Totales</span><strong id="metric-horas">0.0</strong><small>Calculadas por Horómetros</small></article>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><div><h3>Reportes recientes</h3><p>Últimos registros guardados</p></div><button class="btn btn-outline" data-go="consultas">Ver todos</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Guardia</th><th>Zona</th><th>Equipo</th><th>Estado</th></tr></thead><tbody id="recent-body"><tr><td colspan="5" class="empty">Todavía no hay reportes registrados.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-nuevo">
+      <div class="section-intro"><h2>Registrar Parte Diario</h2><p>Llenado de datos maestros de operación, personal y horómetros.</p></div>
+      <form id="report-form" class="panel form-panel">
+        
+        <h4 class="form-section-title">1. Datos Generales</h4>
+        <div class="form-grid">
+          <label>Fecha *<input type="date" id="fecha" required></label>
+          <label>Guardia *<select id="guardia" required><option value="">Seleccionar</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label>
+          <label>Turno *<select id="turno" required><option value="">Seleccionar</option><option value="DIA">DÍA</option><option value="NOCHE">NOCHE</option></select></label>
+          <label>Estado<select id="estado"><option>Registrado</option><option>En revisión</option><option>Validado</option></select></label>
+        </div>
+
+        <h4 class="form-section-title">2. Personal y Ubicación</h4>
+        <div class="form-grid highlight-box">
+          <label>Supervisor *<select id="supervisor" required><option value="">Seleccionar Supervisor</option></select></label>
+          <label>Operador *<select id="operador" required><option value="">Seleccionar Operador</option></select></label>
+          
+          <label>Zona *<select id="zona" required><option value="">Seleccionar Zona</option></select></label>
+          <label>Labor *<select id="labor" required><option value="">Seleccionar Labor</option></select></label>
+        </div>
+
+        <h4 class="form-section-title">3. Control de Equipo y KPIs</h4>
+        <div class="form-grid highlight-box-blue">
+          <label>Tipo de equipo *<select id="tipo-equipo" required><option value="">Seleccionar Tipo</option></select></label>
+          <label>Equipo *<select id="equipo" required><option value="">Seleccionar Equipo</option></select></label>
+          
+          <label>Horómetro Inicial *<input type="number" id="hm-inicial" step="0.1" min="0" placeholder="Ej. 12500.5" required></label>
+          <label>Horómetro Final *<input type="number" id="hm-final" step="0.1" min="0" placeholder="Ej. 12512.5" required></label>
+          <label>Horas Totales (Auto)<input type="text" id="hm-total" disabled placeholder="0.0"></label>
+          
+          <label>Actividad Realizada *<select id="actividad" required><option value="">Seleccionar Actividad</option></select></label>
+        </div>
+
+        <h4 class="form-section-title">4. Notas</h4>
+        <div class="form-grid">
+          <label class="full">Observaciones<textarea id="observaciones" rows="3" maxlength="1000" placeholder="Incidencias, demoras operativas, stand-by o mantenimiento..."></textarea></label>
+        </div>
+
+        <div class="form-actions"><span id="form-message" role="status"></span><button class="btn btn-primary" type="submit">Guardar Parte Diario</button></div>
+      </form>
+    </section>
+
+    <section class="view" id="view-consultas">
+      <div class="section-intro"><h2>Consultar Datos</h2><p>Filtra y exporta los partes diarios para análisis en Power BI.</p></div>
+      <div class="panel">
+        <div class="filters">
+          <input id="filter-text" type="search" placeholder="Buscar operador, supervisor, zona...">
+          <input id="filter-date" type="date">
+          <select id="filter-tipo"><option value="">Todos los equipos</option></select>
+          <input id="filter-equipo" type="search" placeholder="Código equipo">
+          <button class="btn btn-outline" id="clear-filters">Limpiar</button>
+          <button class="btn btn-primary" id="export-csv">Exportar a CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Fecha</th><th>G</th><th>Lugar</th><th>Equipo</th><th>Hm (Ini/Fin)</th><th>Actividad</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="all-body"><tr><td colspan="8" class="empty">No hay registros.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <footer>APP_REPORTES_MINA · Prototipo Local v0.4</footer>
+  </main>
+  <script src="app.js?v=0.4"></script>
+</body>
+</html>
